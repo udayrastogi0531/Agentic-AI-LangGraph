@@ -17,7 +17,7 @@ llm = ChatGroq(model="openai/gpt-oss-120b")
 def calculator(first_num: float, second_num: float, operation: str) -> dict:
     """
     Perform a basic arithmetic operation on two numbers.
-    Supported operations: add, sub, mul, div
+    Supported operations: add, sub, mul, div, mod
     """
     try:
         if operation == "add":
@@ -30,6 +30,10 @@ def calculator(first_num: float, second_num: float, operation: str) -> dict:
             if second_num == 0:
                 return {"error": "Division by zero is not allowed"}
             result = first_num / second_num
+        elif operation == "mod":
+            if second_num == 0:
+                return {"error": "Modulo by zero is not allowed"}
+            result = first_num % second_num
         else:
             return {"error": f"Unsupported operation '{operation}'"}
         
