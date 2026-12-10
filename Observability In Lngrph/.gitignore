@@ -1,0 +1,22 @@
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+
+# VS Code / IDE
+.vscode/*
+!.vscode/settings.json
