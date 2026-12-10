@@ -6,8 +6,7 @@ import uuid
 # **************************************** utility functions *************************
 
 def generate_thread_id():
-    thread_id = uuid.uuid4()
-    return thread_id
+    return str(uuid.uuid4())
 
 def reset_chat():
     thread_id = generate_thread_id()
