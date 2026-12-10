@@ -1,0 +1,25 @@
+# Blog Writing Agent — dependencies
+# Install: pip install -r requirements.txt
+
+# LangChain / LangGraph core (LangGraph 1.2.x / LangChain 1.x compatible)
+langchain-core>=1.0.0,<2.0.0
+langgraph>=1.2.0,<2.0.0
+
+# LLM provider — Groq
+langchain-groq>=1.1.0,<2.0.0
+
+# Web search — Tavily
+tavily-python>=0.5.0
+
+# HTTP client (Cloudflare REST API calls)
+requests>=2.31.0
+
+# Environment variable loading
+python-dotenv>=1.0.0
+
+# Data validation
+pydantic>=2.0.0
+
+# Frontend
+streamlit>=1.35.0
+pandas>=2.0.0
