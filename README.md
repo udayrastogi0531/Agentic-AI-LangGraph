@@ -326,7 +326,7 @@ Copyrighted textbooks referenced by RAG notebooks/scripts are **excluded from Gi
 
 ## Attribution & Author
 
-- **Upstream Tutorial Foundations:** Original OpenAI-based tutorial patterns in [`Langgraph-Tutorials/`](Langgraph-Tutorials/), [`Chatbot-in-langgraph/`](Chatbot-in-langgraph/), [`memory-in-llms-main/`](memory-in-llms-main/), and [`blog-writing-agent-main/`](blog-writing-agent-main/) originate from the CampusX / Nitish LangGraph series and are preserved with attribution.
+- **Upstream Tutorial Foundations:** Original OpenAI-based tutorial patterns in [`Langgraph-Tutorials/`](Langgraph-Tutorials/), [`Chatbot-in-langgraph/`](Chatbot-in-langgraph/), [`memory-in-llms-main/`](memory-in-llms-main/), and [`blog-writing-agent-main/`](blog-writing-agent-main/)LangGraph series and are preserved with attribution.
 - **Adaptations & Engineering:** Groq (`llama-3.1-8b-instant`, `llama-3.3-70b-versatile`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`) ports, JSON structured-output fallbacks, local HuggingFace embeddings, LangSmith tracing + FAISS caching (`LangSmith Master/`), Self-RAG (`self-rag-main/`), Corrective RAG (`Corrective-rag-main/`), MCP integrations, and **BlogStudio AI** (`Blog Writing Agent/` & `Blog Writing Main Files/` with Cloudflare FLUX.1-schnell and 64 automated tests) were built and adapted by **Uday Prakash Rastogi**.
 
 **Uday Prakash Rastogi** · [GitHub](https://github.com/udayrastogi0531) · [LinkedIn](https://www.linkedin.com/in/uday-prakash-rastogi-33b55a2a2/)
