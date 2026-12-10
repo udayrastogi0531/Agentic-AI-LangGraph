@@ -253,6 +253,19 @@ python -m ipykernel install --user --name agentic-ai --display-name "Python (Age
 ```
 Select **Python (Agentic AI)** in VS Code or JupyterLab when opening any `.ipynb` file.
 
+If [Self-RAG Step 1](self-rag-main/self_rag_step1.ipynb) reports a missing package after a terminal install, run this diagnostic in a notebook cell. It shows which Python runs the notebook and which imports it can find.
+
+```python
+import sys
+from importlib.util import find_spec
+
+print(sys.executable)
+for module in ("langchain_huggingface", "sentence_transformers", "pypdf", "faiss"):
+    print(module, "found" if find_spec(module) else "missing")
+```
+
+If the interpreter path points outside the project environment, select the project kernel and rerun the cell. To install a missing dependency into that kernel, use `%pip install` in a notebook cell with the matching package name (`langchain-huggingface`, `sentence-transformers`, `pypdf`, or `faiss-cpu` respectively), then restart the kernel.
+
 ### 3. Configure `.env` Safely
 
 ```powershell
