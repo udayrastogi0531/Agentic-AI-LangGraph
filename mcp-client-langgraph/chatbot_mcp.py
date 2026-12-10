@@ -9,6 +9,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_core.tools import tool
 import asyncio
 import sys
+from pathlib import Path
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -24,7 +25,7 @@ client = MultiServerMCPClient(
         "arith": {
             "transport": "stdio",
             "command": sys.executable,          
-            "args": ["math_server.py"],
+            "args": [str(Path(__file__).resolve().with_name("math_server.py"))],
         },
         "expense": {
             "transport": "streamable_http",  # if this fails, try "sse"
