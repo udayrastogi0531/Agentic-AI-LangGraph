@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">LangGraph Stateful Decision and Self-Correction Flow</title>
+  <desc>Animated architecture diagram showing a LangGraph StateGraph routing from START through a decision node into either a direct answer or a tool/retrieval loop with evaluation, fallback, and END.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f78166"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d2a8ff"/>
+    </marker>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; font-size: 13px; font-weight: 600; }
+      .sub { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; font-size: 11px; }
+      .edge-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c9d1d9; font-size: 11px; }
+      .title-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; font-size: 15px; font-weight: 700; }
+      .dash-flow { stroke-dasharray: 6 6; animation: dashMove 1.8s linear infinite; }
+      @keyframes dashMove {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes nodePulse {
+        0%, 100% { stroke-opacity: 0.75; }
+        50% { stroke-opacity: 1; }
+      }
+      .pulse-node { animation: nodePulse 2.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="2" y="2" width="916" height="336" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Header bar -->
+  <text x="26" y="34" class="title-text">LangGraph Execution Loop: Conditional Routing, Tool/RAG Grounding &amp; Self-Correction</text>
+  <text x="26" y="54" class="sub">TypedDict State + Reducer (add_messages / operator.add) + Checkpointer (InMemorySaver / SqliteSaver)</text>
+
+  <!-- START node -->
+  <circle cx="66" cy="175" r="28" fill="#1f6feb" fill-opacity="0.2" stroke="#58a6ff" stroke-width="2" class="pulse-node"/>
+  <text x="66" y="179" text-anchor="middle" class="label">START</text>
+
+  <!-- Decision / Chat Node -->
+  <rect x="148" y="135" width="168" height="80" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2" class="pulse-node"/>
+  <text x="232" y="164" text-anchor="middle" class="label">Decision / Chat Node</text>
+  <text x="232" y="184" text-anchor="middle" class="sub">chat_node / decide</text>
+  <text x="232" y="201" text-anchor="middle" class="sub">LLM + tools_condition</text>
+
+  <!-- Top Direct Branch -->
+  <rect x="405" y="78" width="190" height="62" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="500" y="105" text-anchor="middle" class="label">Direct Response</text>
+  <text x="500" y="124" text-anchor="middle" class="sub">generate_direct / final</text>
+
+  <!-- Bottom Tool / Retrieve Branch -->
+  <rect x="405" y="206" width="190" height="68" rx="10" fill="#161b22" stroke="#d2a8ff" stroke-width="2"/>
+  <text x="500" y="233" text-anchor="middle" class="label">Execute Tool / Retrieve</text>
+  <text x="500" y="251" text-anchor="middle" class="sub">ToolNode / FAISS / HITL</text>
+  <text x="500" y="266" text-anchor="middle" class="sub">interrupt() if approval</text>
+
+  <!-- Evaluator / Grader Node -->
+  <rect x="650" y="206" width="150" height="68" rx="10" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+  <text x="725" y="234" text-anchor="middle" class="label">Grade &amp; Verify</text>
+  <text x="725" y="253" text-anchor="middle" class="sub">is_relevant / IsSUP</text>
+  <text x="725" y="267" text-anchor="middle" class="sub">rewrite or Tavily web</text>
+
+  <!-- END node -->
+  <circle cx="852" cy="110" r="28" fill="#238636" fill-opacity="0.25" stroke="#3fb950" stroke-width="2"/>
+  <text x="852" y="114" text-anchor="middle" class="label">END</text>
+
+  <!-- Edges -->
+  <!-- START -> Decision -->
+  <path d="M 94 175 L 142 175" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Decision -> Direct -->
+  <path d="M 316 155 Q 355 110 399 110" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="355" y="106" text-anchor="middle" class="edge-label">no tool</text>
+
+  <!-- Direct -> END -->
+  <path d="M 595 110 L 818 110" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Decision -> Tool/Retrieve -->
+  <path d="M 316 196 Q 355 240 399 240" fill="none" stroke="#d2a8ff" stroke-width="2.2" class="dash-flow" marker-end="url(#arrowPurple)"/>
+  <text x="354" y="254" text-anchor="middle" class="edge-label">needs action</text>
+
+  <!-- Tool/Retrieve -> Grade/Verify -->
+  <path d="M 595 240 L 644 240" fill="none" stroke="#f78166" stroke-width="2.2" class="dash-flow" marker-end="url(#arrowOrange)"/>
+
+  <!-- Grade -> END -->
+  <path d="M 760 206 Q 815 168 838 140" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="822" y="182" text-anchor="middle" class="edge-label">pass</text>
+
+  <!-- Feedback Loop: Grade -> Decision -->
+  <path d="M 725 274 C 725 314, 232 314, 232 221" fill="none" stroke="#f78166" stroke-width="2" class="dash-flow" marker-end="url(#arrowOrange)"/>
+  <text x="480" y="302" text-anchor="middle" class="edge-label">loop back: tool result / rewrite_query / revise_answer</text>
+
+  <!-- Animated state token traveling the loop -->
+  <circle r="5" fill="#58a6ff" filter="url(#glow)">
+    <animateMotion dur="5s" repeatCount="indefinite"
+      path="M 66 175 L 232 175 Q 355 240 500 240 L 725 240 C 725 314, 232 314, 232 175 Q 355 110 500 110 L 852 110"/>
+  </circle>
+</svg>
