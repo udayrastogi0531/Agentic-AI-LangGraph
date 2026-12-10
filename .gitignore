@@ -1,6 +1,38 @@
-
+# Environment & secrets
 .env
 .env.*
+..env
 !.env.example
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+venv/
+myenv/
+env/
+
+# Python caches & typechecker artifacts
 __pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter & editor artifacts
 .ipynb_checkpoints/
+.vscode/
+tempCodeRunnerFile.py
+
+# Local runtime databases, indices, and generated assets
+*.db
+*.db-shm
+*.db-wal
+.indices/
+logs/
+Users/
+
+# User-supplied external textbook PDFs (not redistributed)
+intro-to-ml.pdf
+LangSmith Master/islr.pdf
+Corrective-rag-main/documents/*.pdf
