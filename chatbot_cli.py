@@ -5,12 +5,14 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.message import add_messages
 from langchain_groq import ChatGroq
 import os
+from dotenv import load_dotenv
 
 
 class ChatState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
 
 
+load_dotenv()
 llm = ChatGroq(
     groq_api_key=os.getenv("GROQ_API_KEY"),
     model_name="openai/gpt-oss-120b",
