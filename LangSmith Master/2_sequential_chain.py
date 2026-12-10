@@ -31,7 +31,7 @@ chain = prompt1 | model1| parser | prompt2 | model2 | parser
 config = {
     'run_name' : 'Sequential Chain',
     'tags': ['llm app', 'report generation', 'summarization'],
-    'metadata': {'model': 'gpt-4o-mini', 'model_temp': 0.7, 'parser': 'stroutputparser'}
+    'metadata': {'model': model1.model_name, 'model_temp': model1.temperature, 'parser': 'stroutputparser'}
 }
 result = chain.invoke({'topic': 'Unemployment in India'}, config=config)
 
